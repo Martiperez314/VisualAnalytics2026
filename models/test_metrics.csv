@@ -1,0 +1,5 @@
+model,MAE,RMSE,R2
+Ridge,1.66,2.253,0.501
+Decision Tree,1.433,1.955,0.625
+Random Forest,1.394,1.903,0.644
+LightGBM,1.343,1.836,0.669

@@ -1,0 +1,21 @@
+{
+  "Ridge": {
+    "alpha": 157.41890047456639
+  },
+  "Decision Tree": {
+    "max_depth": 11,
+    "min_samples_leaf": 39
+  },
+  "Random Forest": {
+    "max_depth": 11,
+    "max_features": 0.8575800908021629,
+    "min_samples_leaf": 15,
+    "n_estimators": 156
+  },
+  "LightGBM": {
+    "learning_rate": 0.059963338824126605,
+    "min_child_samples": 52,
+    "n_estimators": 370,
+    "num_leaves": 15
+  }
+}

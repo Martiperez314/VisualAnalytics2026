@@ -1,0 +1,9 @@
+{
+  "best_params": {
+    "learning_rate": 0.059963338824126605,
+    "min_child_samples": 52,
+    "n_estimators": 370,
+    "num_leaves": 15
+  },
+  "cv_mae": 1.502727920497653
+}

@@ -1,0 +1,9 @@
+{
+  "best_params": {
+    "max_depth": 11,
+    "max_features": 0.8575800908021629,
+    "min_samples_leaf": 15,
+    "n_estimators": 156
+  },
+  "cv_mae": 1.5347755194844954
+}

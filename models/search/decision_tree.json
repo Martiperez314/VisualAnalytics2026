@@ -1,0 +1,7 @@
+{
+  "best_params": {
+    "max_depth": 11,
+    "min_samples_leaf": 39
+  },
+  "cv_mae": 1.5628295220182247
+}
