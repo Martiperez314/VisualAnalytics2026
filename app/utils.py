@@ -79,23 +79,49 @@ def best_model() -> str:
     return metrics()["MAE"].idxmin()
 
 
-def district_map(values: pd.Series, label: str, fmt: str = "{:.0f}", height: int = 460):
-    """Choropleth of Barcelona districts. `values` is indexed by district code."""
-    df = pd.DataFrame({"district": values.index, "value": values.values})
-    df["name"] = df["district"].map(DISTRICTS)
-    fig = px.choropleth(
-        df, geojson=geojson(), locations="district", featureidkey="properties.district",
-        color="value", color_continuous_scale=SCALE, hover_name="name",
-        hover_data={"district": False, "value": ":.1f"}, labels={"value": label})
-    c = centroids().loc[df["district"]]
-    fig.add_trace(go.Scattergeo(
-        lat=c["lat"], lon=c["lon"], mode="text", hoverinfo="skip", showlegend=False,
-        text=[fmt.format(v) for v in df["value"]],
-        textfont=dict(size=13, color=INK, family="Arial Black")))
-    fig.update_geos(fitbounds="locations", visible=False)
-    fig.update_traces(marker_line_color="white", marker_line_width=1.5, selector=dict(type="choropleth"))
-    fig.update_layout(height=height, margin=dict(l=0, r=0, t=10, b=0),
-                      coloraxis_colorbar=dict(title=label, thickness=12, len=0.7))
+def district_map(values: pd.Series, label: str, fmt: str = "{:.0f}", height: int = 560):
+    """Square map of the Barcelona districts coloured by `values` (indexed by district code).
+
+    Drawn with plain shapes on x/y axes (longitude, latitude) so the map fills a square
+    frame and needs no internet.
+    """
+    lo, hi = float(values.min()), float(values.max())
+    norm = lambda v: 0.0 if hi == lo else (v - lo) / (hi - lo)
+    colors = px.colors.sample_colorscale(SCALE, [norm(v) for v in values.values])
+    color_of = dict(zip(values.index, colors))
+    fig = go.Figure()
+    for feat in geojson()["features"]:
+        code = feat["properties"]["district"]
+        if code not in values.index:
+            continue
+        geom = feat["geometry"]
+        polygons = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+        for k, poly in enumerate(polygons):
+            ring = poly[0]
+            fig.add_trace(go.Scatter(
+                x=[p[0] for p in ring], y=[p[1] for p in ring], mode="lines", fill="toself",
+                fillcolor=color_of[code], line=dict(color="white", width=1.5), hoveron="fills",
+                name=DISTRICTS[code], text=f"{DISTRICTS[code]}: {values[code]:.1f}", hoverinfo="text",
+                showlegend=False))
+    c = centroids().loc[values.index]
+    fig.add_trace(go.Scatter(
+        x=c["lon"], y=c["lat"], mode="text", hoverinfo="skip", showlegend=False,
+        text=[fmt.format(v) for v in values.values],
+        textfont=dict(size=14, color="#8c8c8c", family="Arial Black")))
+    fig.add_trace(go.Scatter(   # invisible trace that only draws the colour bar
+        x=[None], y=[None], mode="markers", hoverinfo="skip", showlegend=False,
+        marker=dict(colorscale=SCALE, cmin=lo, cmax=hi, color=[lo], showscale=True,
+                    colorbar=dict(title=label, thickness=12, len=0.7))))
+    # square frame: 1 degree of latitude is 1/cos(lat) times longer than 1 of longitude here
+    ratio = 1 / np.cos(np.radians(41.39))
+    x0, x1, y0, y1 = 2.05, 2.235, 41.315, 41.47
+    half = max(x1 - x0, (y1 - y0) * ratio) / 2 * 1.04
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    fig.update_xaxes(visible=False, range=[cx - half, cx + half], constrain="domain")
+    fig.update_yaxes(visible=False, range=[cy - half / ratio, cy + half / ratio],
+                     scaleanchor="x", scaleratio=ratio, constrain="domain")
+    fig.update_layout(height=height, margin=dict(l=0, r=0, t=10, b=0), plot_bgcolor="white",
+                      hoverlabel=dict(bgcolor="white"))
     return fig
 
 

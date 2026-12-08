@@ -80,6 +80,3 @@ with c2:
         st.markdown("Pushing it up: " + ", ".join(up) + ".")
     if down:
         st.markdown("Pulling it down: " + ", ".join(down) + ".")
-    st.caption("How to read it: start at the average (bottom), each bar adds or removes accidents, and the "
-               "top is the forecast. Red raises the number, blue lowers it. These are SHAP values: the fair "
-               "share of each factor in the prediction.")

@@ -11,10 +11,6 @@ from src.xai import explain
 
 setup("Why")
 st.title("Why? What drives the number of accidents")
-st.markdown(
-    "<p class='note'>SHAP gives each factor its fair share of every prediction (Shapley values from game "
-    "theory). Averaging over many predictions tells us which factors matter most for each model.</p>",
-    unsafe_allow_html=True)
 
 tab = table()
 best = best_model()
