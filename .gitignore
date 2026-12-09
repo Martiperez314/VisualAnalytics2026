@@ -31,3 +31,6 @@ __pycache__/
 
 # Logs & temporary data
 *.log
+".claude/" 
+"reports/study_report.*" 
+"reports/report.tex" 
