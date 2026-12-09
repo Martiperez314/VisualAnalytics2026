@@ -9,7 +9,7 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
-from .config import RAW_DIR, DISTRICTS, SHIFT_FROM_CATALAN
+from .config import RAW_DIR, DISTRICTS, SHIFT_FROM_CATALAN, NEIGHBOURHOOD_ALIASES
 
 # Column name (normalised) -> unified name. The first rule that matches wins.
 COLUMN_RULES = [
@@ -126,6 +126,7 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 
     for c in ["id", "street", "neighbourhood", "street_number", "shift_ca", "pedestrian_cause"]:
         df[c] = df[c].astype(str).str.strip().str.replace(r"\s+", " ", regex=True)
+    df["neighbourhood"] = df["neighbourhood"].replace(NEIGHBOURHOOD_ALIASES)   # one official name each
 
     for c in ["district", "year", "month", "day", "hour",
               "deaths", "minor_injuries", "serious_injuries", "victims", "vehicles"]:

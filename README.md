@@ -35,7 +35,7 @@ VisualAnalytics2026/
 ├── data/
 │   ├── raw/                  accidents_2010.csv ... accidents_2025.csv (Open Data BCN)
 │   ├── processed/            accidents_clean.csv, model_table.csv, test_predictions.csv
-│   └── geo/districts.geojson district boundaries (CartoBCN)
+│   └── geo/                  districts.geojson and barris.geojson, boundaries (CartoBCN)
 ├── models/                   trained models (.joblib), test metrics, best parameters
 ├── reports/                  report.tex (3 pages), study_report.tex, figures/
 ├── .streamlit/config.toml    app theme
@@ -103,5 +103,5 @@ Or upload the `reports/` folder (with `figures/`) to Overleaf.
 ## Data source
 
 Ajuntament de Barcelona, Open Data BCN: *Accidents gestionats per la Guàrdia Urbana a la ciutat de
-Barcelona*, 2010 to 2025. District boundaries: CartoBCN via
+Barcelona*, 2010 to 2025. District and neighbourhood (barri) boundaries: CartoBCN via
 [martgnz/bcn-geodata](https://github.com/martgnz/bcn-geodata) (CC BY).

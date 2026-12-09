@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 GEO_PATH = ROOT / "data" / "geo" / "districts.geojson"
+BARRIS_GEO_PATH = ROOT / "data" / "geo" / "barris.geojson"
 MODELS_DIR = ROOT / "models"
 FIGURES_DIR = ROOT / "reports" / "figures"
 
@@ -24,6 +25,9 @@ DISTRICTS = {
     9: "Sant Andreu",
     10: "Sant Martí",
 }
+
+# Some years spell a neighbourhood differently from the official name (CartoBCN)
+NEIGHBOURHOOD_ALIASES = {"el Poble Sec": "el Poble-sec"}
 
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
